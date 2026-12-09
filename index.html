@@ -501,11 +501,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   </div>
   <aside class="tag" aria-label="價目" data-hr>
    <p class="t1"><span>總價</span><span>含室內裝潢禮遇</span></p>
-   <p class="big"><b class="lat cnt">9,900,000</b><span>元</span></p>
+   <p class="big"><b class="lat cnt">888</b><span>萬起</span></p>
    <dl>
-    <div><dt>室內</dt><dd class="lat">12.4–12.8 坪</dd></div>
+    <div><dt>權狀</dt><dd class="lat">12.68 坪起</dd></div>
     <div><dt>格局</dt><dd>一房一衛</dd></div>
-    <div><dt>規模</dt><dd>地上 5 層・每層 4 戶</dd></div>
+    <div><dt>規模</dt><dd>地上 5 層・共 15 戶</dd></div>
    </dl>
    <div class="acts"><a class="btn solid mag" href="#units" data-go>看四種戶型 <i>→</i></a><a class="btn mag" href="#price" data-go>月付試算</a></div>
   </aside>
@@ -619,14 +619,14 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
  <div class="price">
   <div>
    <p class="pr-cap">總價・含室內裝潢禮遇</p>
-   <p class="pr-big">9,900,000<small>元</small></p>
+   <p class="pr-big">888<small>萬起</small></p>
    <dl class="rows" id="prows"></dl>
    <p class="fine" id="prn"></p>
   </div>
   <form class="calc" id="calc" onsubmit="return false" aria-label="房貸試算">
    <p class="pr-cap">每月應繳・本息平均攤還</p>
    <p class="m" aria-live="polite"><span id="lm">0</span><small>元</small></p>
-   <div class="rng"><label for="lp">總價<output id="lpo" for="lp"></output></label><input id="lp" type="range" min="800" max="1200" step="10" value="990"></div>
+   <div class="rng"><label for="lp">總價<output id="lpo" for="lp"></output></label><input id="lp" type="range" min="800" max="1640" step="4" value="888"></div>
    <div class="rng"><label for="lr">貸款成數<output id="lro" for="lr"></output></label><input id="lr" type="range" min="50" max="80" step="5" value="80"></div>
    <div class="rng"><label for="li">年利率<output id="lio" for="li"></output></label><input id="li" type="range" min="1.8" max="3.2" step="0.05" value="2.2"></div>
    <div class="rng"><p class="lbl">貸款年限</p><div class="seg" id="yseg" role="radiogroup" aria-label="貸款年限" style="margin-top:8px"></div></div>
@@ -749,7 +749,7 @@ scene(0,0);
 const U=D.units;let cu=0,ck=0;
 $('utabs').innerHTML=U.map((u,i)=>'<button type="button" role="tab" id="ut-'+u.l.toLowerCase()+'" data-u="'+i+'" aria-controls="upanel" style="--c:'+u.sw+'"><b>'+u.l+'</b><i aria-hidden="true"></i><span>'+E(u.n)+'</span></button>').join('');
 const uinfoHTML=u=>'<p class="L" aria-hidden="true">'+u.l+'</p><p class="nm"><i></i>'+u.l+' 戶・'+E(u.n)+'<em>'+u.e+'</em></p><q>'+E(u.c)+'</q><div class="wall" aria-hidden="true"></div>'+
- '<dl><div><dt>牆色</dt><dd>'+E(u.w)+'</dd></div><div><dt>格局</dt><dd>一房一衛'+(u.l==='D'?'；5F–D 另有客餐廳規劃':'')+'</dd></div><div><dt>空間</dt><dd>'+E(u.s)+'</dd></div><div><dt>室內坪數</dt><dd><span class="tbd">各戶坪數待確認</span>（全案 12.4–12.8 坪）</dd></div><div><dt>平面圖</dt><dd><span class="tbd">待提供</span></dd></div><div><dt>禮遇</dt><dd>室內裝潢禮遇</dd></div></dl>'+
+ '<dl><div><dt>牆色</dt><dd>'+E(u.w)+'</dd></div><div><dt>格局</dt><dd>一房一衛'+(u.l==='C'?'；5F–C 為 1+1 房，另有客餐廳規劃':'')+'</dd></div><div><dt>空間</dt><dd>'+E(u.s)+'</dd></div><div><dt>權狀坪數</dt><dd>'+E(u.z)+'</dd></div><div><dt>平面圖</dt><dd><span class="tbd">待提供</span></dd></div><div><dt>禮遇</dt><dd>室內裝潢禮遇</dd></div></dl>'+
  '<div class="acts"><button class="btn mag" type="button" data-open>看全部 '+u.g.length+' 張 <i>⤢</i></button><button class="btn mag" type="button" data-next>下一戶 <i>→</i></button></div>';
 function unit(i,focus,quiet){
  cu=(i+U.length)%U.length;const u=U[cu];
@@ -836,7 +836,7 @@ $('zin').addEventListener('click',()=>zset(zi+1));$('zout').addEventListener('cl
 svg.setAttribute('viewBox',[-VB[zi]/2,-VB[zi]/2,VB[zi],VB[zi]].join(' '));$('zin').disabled=zi===VB.length-1;$('zout').disabled=zi===0;
 
 /* ---------- 08 價格 ---------- */
-$('prows').innerHTML='<div><dt>參考單價</dt><dd>'+D.price.unit+'</dd></div><div><dt>坪數區間</dt><dd>'+D.price.size+'</dd></div><div><dt>車位</dt><dd><span class="tbd">'+D.price.park+'</span></dd></div>';
+$('prows').innerHTML='<div><dt>參考單價</dt><dd>'+D.price.unit+'</dd></div><div><dt>坪數區間</dt><dd>'+D.price.size+'</dd></div><div><dt>車位</dt><dd>'+D.price.park+'</dd></div>';
 $('prn').textContent=D.priceNote;$('lnote').textContent=D.loanNote;
 let yrs=30;
 $('yseg').innerHTML=[20,30,40].map(y=>'<button type="button" role="radio" data-y="'+y+'" aria-checked="'+(y===30)+'" aria-selected="'+(y===30)+'">'+y+' 年</button>').join('');
